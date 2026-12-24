@@ -8,13 +8,13 @@
 
 Controlled-инпут берёт `value` из стейта React и сообщает о каждом изменении через `onChange`, поэтому единственным источником правды остаётся стейт. Uncontrolled-инпут хранит значение сам, в DOM: вы задаёте `defaultValue` и читаете значение, когда оно нужно, через ref или `FormData`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72601)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/what-is-the-difference-between-a-controlled-and-an-uncontrolled-input-in-react/)
 
 ### 2. Как прочитать все значения формы при сабмите, не храня каждое поле в стейте?
 
 Дайте каждому полю `name`, обработайте `onSubmit`, вызовите `e.preventDefault()` и создайте `new FormData(e.currentTarget)`. Значения уже лежат в браузере, а `FormData` собирает их, включая чекбоксы, селекты и файлы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72602)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/how-do-you-read-all-form-values-on-submit-without-keeping-each-field-in-state/)
 
 ### 3. Как сделать controlled чекбокс, группу радиокнопок и `<select>` в React?
 
@@ -46,31 +46,31 @@ function NameField() {
 
 Из соображений безопасности выбрать файл может только пользователь: скрипт не может задать `value` у поля выбора файла (разве что очистить его), поэтому React нечего контролировать. Выбор читают из `e.target.files` в `onChange`, превью показывают через `URL.createObjectURL`, а загружают файл внутри `FormData`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72621)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/why-is-input-type-file-always-uncontrolled-in-react/)
 
 ### 6. Как валидировать форму в React и когда запускать валидацию: при изменении, при потере фокуса или при сабмите?
 
 Валидируйте на клиенте ради быстрого фидбэка и всегда повторно на сервере, потому что клиентские проверки можно обойти. Хороший вариант по умолчанию: сначала проверять при сабмите, а поле, которое уже показало ошибку, перепроверять при каждом изменении, чтобы не ругать пользователя, пока он ещё печатает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72605)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/how-do-you-validate-a-form-in-react/)
 
 ### 7. Зачем нужен React Hook Form вместо `useState` на каждое поле и как он сокращает ререндеры?
 
 React Hook Form регистрирует инпуты как uncontrolled и читает их значения из DOM через ref, поэтому ввод текста не ререндерит компонент формы. Сверху он даёт то, что в самописных формах изобретают заново: валидацию, ошибки, отслеживание dirty и touched, состояние сабмита и массивы полей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72606)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/why-use-react-hook-form-instead-of-usestate-for-every-field/)
 
 ### 8. Как валидировать форму схемой Zod в React Hook Form и что это даёт?
 
 Опишите форму схемой Zod, передайте `zodResolver(schema)` в `useForm` и выведите тип TypeScript через `z.infer`. Тогда правила, тексты ошибок и тип живут в одном месте, а та же схема может проверять запрос на сервере.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72607)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/how-do-you-validate-a-form-with-a-zod-schema-in-react-hook-form/)
 
 ### 9. Что такое `Controller` в React Hook Form и когда он нужен вместо `register`?
 
 `Controller` оборачивает controlled-компонент без нативного инпута, например date picker, react-select или компонент MUI, и связывает его `value` и `onChange` с формой. `register` работает только там, где можно повесить ref и DOM-события на настоящий инпут.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72608)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/what-is-controller-in-react-hook-form-and-when-do-you-need-it-instead/)
 
 ### 10. Как сделать в React Hook Form форму с динамическим списком полей (добавление и удаление строк)?
 
@@ -105,7 +105,7 @@ function EditProfile({ userId }: { userId: string }) {
 
 Держите одно состояние формы для всех шагов выше компонентов шагов, чтобы значения переживали размонтирование шага, и перед переходом дальше проверяйте только поля текущего шага. При финальной отправке проверяйте всю схему целиком, а затем ещё раз на сервере.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72620)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/how-do-you-build-a-multi-step-form-a-wizard/)
 
 ### 13. Как сделать ошибки формы доступными для пользователей скринридеров и клавиатуры?
 
@@ -123,13 +123,13 @@ function EditProfile({ userId }: { userId: string }) {
 
 Action представляет собой асинхронную функцию, которую React выполняет внутри транзишена и сам отслеживает её pending-состояние, ошибки и оптимистичные обновления. Если передать её в `<form action={fn}>`, при сабмите она вызывается с `FormData` формы, без `onSubmit` и `preventDefault`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72611)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/what-are-actions-in-react-19/)
 
 ### 16. Что возвращает `useActionState` и как с его помощью показывать ошибки валидации из form action?
 
 `useActionState(action, initialState)` возвращает `[state, formAction, isPending]`. Ваш action получает предыдущий стейт и `FormData` и возвращает следующий стейт, поэтому ошибки валидации или сообщение об успехе становятся обычным стейтом, который форма рендерит.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72612)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/what-does-useactionstate-return/)
 
 ### 17. Найдите баг: кнопка сабмита никогда не переключается на «Saving...», пока выполняется form action.
 
@@ -177,19 +177,19 @@ function PostForm({ save }: { save: (fd: FormData) => Promise<void> }) {
 
 `useOptimistic(state, updateFn)` возвращает значение, равное `state`, пока вы не вызовете сеттер внутри action; после этого он сразу показывает ваше предполагаемое значение, пока этот action выполняется. Когда action заканчивается, значение возвращается к настоящему `state`, поэтому при ошибке догадка просто исчезает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72615)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/how-does-useoptimistic-work/)
 
 ### 20. Как защитить форму, работающую с API, от двойного сабмита и ответов, пришедших не в том порядке?
 
 Блокируйте второй сабмит, пока первый в процессе, и сделайте сервер устойчивым к дублям, которые всё равно прорвутся: отключайте кнопку по `isPending` или `isSubmitting` и отправляйте ключ идемпотентности, чтобы повторный запрос не создал второй заказ.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72616)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/how-do-you-prevent-double-submits-and-out-of-order-responses-in-a-form-that/)
 
 ### 21. Большая форма тормозит на каждое нажатие клавиши. Как найти причину и исправить?
 
 Обычно на каждое нажатие ререндерится вся форма, потому что значения всех полей лежат в одном объекте стейта наверху. Снимите профиль в React DevTools Profiler, а затем сузьте то, что ререндерится от одного символа: сделайте поля uncontrolled или опустите стейт и подписки к тому полю, которое меняется.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-forms/#q-72617)
+[Полный ответ →](https://irbisa.com/ru/topic/react-forms/a-large-form-lags-on-every-keystroke/)
 
 ### 22. Когда достаточно form Actions из React 19, а когда всё же стоит взять React Hook Form?
 

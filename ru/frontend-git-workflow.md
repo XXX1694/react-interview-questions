@@ -8,37 +8,37 @@ Lock-файлы npm при конфликтах, кнопки merge на GitHub,
 
 `git switch` направил **`HEAD`** на ветку `feat/search` и переписал все отслеживаемые файлы, которые отличаются в её последнем коммите, включая `package.json` и lock-файл, а неотслеживаемые и игнорируемые папки вроде `node_modules/` остались ровно такими же.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76201)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/after-git-switch-feat-search-the-vite-dev-server-fails-on-a-missing-module/)
 
 ### 2. Что запускает кнопка Sync Changes в VS Code и чем различаются `git fetch`, `git pull` и `git pull --rebase`?
 
 Sync Changes делает pull, а затем push; под капотом **`git fetch`** только скачивает коммиты и сдвигает `origin/main`, `git pull` скачивает и мержит их в вашу ветку, а `git pull --rebase` скачивает и переигрывает ваши локальные коммиты сверху.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76202)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/what-does-vs-codes-sync-changes-button-run/)
 
 ### 3. GitHub предлагает Create a merge commit, Squash and merge и Rebase and merge. Что каждая кнопка делает с историей `main` и когда какую выбирать?
 
 Merge-коммит сохраняет все коммиты ветки и добавляет коммит, соединяющий две истории, **squash and merge** превращает весь pull request в один новый коммит в `main`, а rebase and merge переигрывает каждый коммит ветки поверх `main` с новыми хешами и без merge-коммита.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76203)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/github-offers-create-a-merge-commit-squash-and-merge-and-rebase-and-merge/)
 
 ### 4. Обе ветки правили `Checkout.tsx`: одна переименовала проп `onPay` в `onSubmit`, другая добавила новое место вызова. Как разрешить конфликт?
 
 Разрешайте по **смыслу**: результат должен везде использовать новое имя пропа, в том числе в месте вызова, которое добавила другая ветка, поэтому сохраните оба изменения, переименуйте новое использование, удалите маркеры и дайте `tsc` и тестам это подтвердить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76204)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/both-branches-edited-checkout-tsx/)
 
 ### 5. Посреди рефакторинга нужно переключиться на ветку хотфикса. Какой флаг `git stash` заодно заберёт `node_modules` и как перенести фикс из `main` через `git cherry-pick`?
 
 **`git stash -u`** откладывает отслеживаемые изменения и новые неотслеживаемые файлы, а `--all` берёт ещё и игнорируемые, то есть утащит в stash весь `node_modules/` и `dist/`, поэтому его избегают. После переключения `git cherry-pick -x <sha>` копирует один коммит с фиксом из `main`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76205)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/mid-refactor-you-must-switch-to-a-hotfix-branch/)
 
 ### 6. Какие файлы React-проекта идут в `.gitignore`, как с этим связаны `.env`-файлы и как перестать коммитить `.DS_Store` в каждом репозитории?
 
 Игнорируйте установленное и собранное вроде `node_modules/`, `dist/`, `.next/` и `coverage/`, а также локальные env-файлы вроде `.env.local`, коммитьте **lock-файл** и `.env.example`, а мусор ОС вроде `.DS_Store` уберите в глобальный файл исключений, а не в каждый проект.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76206)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/which-files-of-a-react-project-go-into-gitignore-where-do-env-files-fit/)
 
 ### 7. После merge конфликтуют и `package.json`, и `package-lock.json`. Как их разрешить и почему не удалить lock-файл и не переустановить всё?
 
@@ -69,7 +69,7 @@ A отменяет три коммита, оставляя все их изме�
 
 Коммитьте каждое исправление через **`git commit --fixup=<sha>`**, нацеленный на коммит, который оно правит, и пушьте, чтобы ревьюеры видели маленькие добавки; после одобрения `git rebase -i --autosquash origin/main` вклеит их на место, а `git push --force-with-lease` опубликует чистую историю.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76209)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/reviewers-left-comments-on-two-commits-of-your-pr/)
 
 ### 10. Вы сделали `git commit --amend` и запушили, а потом заметили, что amend выкинул `src/hooks/useCart.ts`. Как найти коммит, каким он был до amend?
 
@@ -87,25 +87,25 @@ Amend записывает новый коммит и оставляет ста�
 
 С **Changesets** автор кладёт в pull request маленький файл `.changeset/*.md`, где указаны каждый изменённый пакет, тип повышения версии и фраза для changelog, а Conventional Commits выводят то же самое из тем коммитов вроде `feat:`, `fix:` и `!`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76212)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/in-a-pnpm-monorepo-of-published-packages-how-do-changesets-compare/)
 
 ### 13. Ваш PR обновляет 40 эталонных скриншотов Playwright вместе с рефакторингом CSS. Как сделать его пригодным для ревью и что ещё проверяют в PR фронтенда?
 
 Положите пересозданные **эталоны** в отдельный коммит с объяснением, почему они изменились, дайте ссылку на preview-деплой и приложите снимки «до» и «после» для важных экранов, чтобы ревьюер оценивал пиксели осознанно, а не пролистывал 40 картинок.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76213)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/your-pr-updates-40-playwright-screenshot-baselines-along-with-a-css-refactor/)
 
 ### 14. React-приложение деплоится в прод при каждом merge в `main`. Почему такие команды предпочитают trunk-based development с фича-флагами долгоживущим веткам GitFlow?
 
 Когда каждый merge уходит в прод, **trunk-based development** обходится дешевле всего: ветки живут день-два, недоделанный UI вливается за фича-флагом, а у каждого pull request есть preview-деплой, тогда как ветки `develop` и release из GitFlow добавляют мержи, которые непрерывному деплою не нужны.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76214)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/a-react-app-deploys-to-production-on-every-merge-to-main/)
 
 ### 15. Вы добавляете Prettier, husky и lint-staged в репозиторий трёхлетней давности. Как влить массовое переформатирование, не испортив `git blame`, и что должен запускать хук?
 
 Влейте переформатирование одним коммитом, в котором больше ничего нет, внесите его хеш в **`.git-blame-ignore-revs`**, чтобы `git blame` и GitHub его пропускали, а pre-commit хук пусть через lint-staged запускает Prettier и ESLint только на проиндексированных файлах.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/#q-76215)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-git-workflow/you-add-prettier-husky-and-lint-staged-to-a-three-year-old-repository/)
 
 ### 16. Что такое preview-деплои для pull request и что нужно сделать правильно, чтобы они были безопасными и полезными?
 

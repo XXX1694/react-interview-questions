@@ -8,109 +8,109 @@
 
 Ведите разговор в фиксированном порядке: уточните требования, нарисуйте архитектуру клиента, опишите модель данных, договоритесь об API и оставшееся время потратьте на оптимизации. Этот порядок часто называют RADIO (Requirements, Architecture, Data model, Interface, Optimizations).
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73601)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-do-you-structure-your-answer-in-a-frontend-system-design-interview/)
 
 ### 2. Чем offset-пагинация отличается от курсорной и какую вы выберете для бесконечной ленты?
 
 Offset-пагинация запрашивает элементы по позиции («пропусти 40, дай 20»), курсорная просит «следующие 20 после этого элемента» по непрозрачному токену из предыдущей страницы. Ленте, которая меняется во время скролла, нужны курсоры: при вставке или удалении постов offset повторяет или пропускает элементы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73602)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/what-is-the-difference-between-offset-and-cursor-pagination/)
 
 ### 3. Как выбрать между CSR, SSR, SSG и ISR для страниц продукта?
 
 Решайте для каждого маршрута по двум вопросам: насколько свежим должен быть контент и нужно ли индексировать его и быстро показывать при холодном заходе. Редко меняющиеся страницы делают SSG или ISR, персональные и важные для SEO делают SSR со стримингом, а экраны приложения за логином могут остаться CSR.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73603)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-do-you-choose-between-csr-ssr-ssg-and-isr-for-the-pages-of-a-product/)
 
 ### 4. Что такое performance budget, что в него включить и как его соблюдать?
 
 Performance budget задаёт жёсткие лимиты, которые изменение не может превысить; о них договариваются заранее: пользовательские метрики вроде LCP и INP плюс величины, которые на них влияют, например размер JavaScript и число запросов. Работает он, только если CI валит сборку при превышении.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73604)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/what-is-a-performance-budget-what-would-you-put-in-it/)
 
 ### 5. Какие слои кэширования есть в веб-приложении между пользователем и базой и что хранить в каждом?
 
 Если идти от пользователя: кэш запросов в памяти, постоянное хранилище (IndexedDB), кэш service worker, HTTP-кэш браузера, CDN и кэши самого сервера. Для каждого слоя нужен свой ответ на вопрос «когда это устарело», иначе пользователь видит старые данные и не может их обновить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73605)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/which-caching-layers-sit-between-the-user-and-the-database-in-a-web-app/)
 
 ### 6. Как реализовать бесконечный скролл длинного списка и какие задачи нужно решить кроме загрузки следующей страницы?
 
 Поставьте после последнего элемента сторожевой элемент (sentinel) и следите за ним через `IntersectionObserver`; когда он приближается к вьюпорту на заданный отступ, загружайте следующую страницу по курсору. Основная работа вокруг этого: виртуализация, восстановление скролла, ошибки и доступность.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73606)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-implement-infinite-scroll-for-a-long-list/)
 
 ### 7. Как бы вы спроектировали компонент карусели изображений?
 
 Стройте её на нативном горизонтальном скролле с CSS scroll snap, грузите только текущий слайд и соседние, а требования доступности и автопрокрутки считайте обязательными, а не дополнительными. API принимает слайды как children и отдаёт активный индекс как необязательное контролируемое состояние.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73607)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-an-image-carousel-component/)
 
 ### 8. Как бы вы спроектировали поле поиска с автодополнением (typeahead)?
 
 Делайте debounce нажатий, отменяйте устаревшие запросы, чтобы старый ответ никогда не перезаписал новый, кэшируйте результаты по запросу и рендерьте список как доступный combobox. Сам эндпоинт подсказок должен отвечать за десятки миллисекунд, иначе никакие трюки на клиенте задержку не спрячут.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73608)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-an-autocomplete-typeahead-search-input/)
 
 ### 9. Когда для обновлений в реальном времени использовать WebSocket, Server-Sent Events или long polling и как работает каждый из них?
 
 Long polling держит обычный запрос открытым, пока у сервера не появятся новости; SSE представляет собой один длинный HTTP-ответ со стримом событий от сервера к клиенту; WebSocket превращает соединение в двусторонний канал сообщений. SSE подходит для потоков к клиенту, WebSocket для частого обмена в обе стороны.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73617)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/when-would-you-use-websocket-server-sent-events-or-long-polling-for-real-time/)
 
 ### 10. Как бы вы спроектировали фронтенд новостной ленты вроде Facebook или X?
 
 Первую страницу рендерьте на сервере ради быстрого LCP, дальше подгружайте страницы по курсору в нормализованный клиентский кэш, виртуализируйте список и сообщайте о новых постах плашкой, а не сдвигом контента. Лайки и комментарии обновляются оптимистично.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73609)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-the-frontend-of-a-news-feed-like-facebook-or-x/)
 
 ### 11. Как бы вы спроектировали страницу каталога маркетплейса: фильтры, сортировку, пагинацию, SEO и быструю первую загрузку?
 
 Сделайте URL единственным источником правды для фильтров, сортировки и страницы, рендерите по нему первую страницу на сервере и кешируйте HTML по нормализованному URL, а дальнейшие изменения грузите на клиенте, не убирая старые результаты. Какие комбинации фильтров индексировать, решает SEO.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73618)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-a-marketplace-product-listing-page/)
 
 ### 12. Как бы вы спроектировали клиент чата в реальном времени?
 
 Один WebSocket на клиент для событий в обе стороны, оптимистичная отправка с id, который генерирует клиент и возвращает сервер, порядок по серверному sequence-номеру и досинхронизация с последнего увиденного номера после каждого переподключения. История показывается виртуализированным списком, прижатым к низу.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73610)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-the-client-of-a-real-time-chat-application/)
 
 ### 13. Как спроектировать контракт API между фронтендом и бэкендами: REST, GraphQL или BFF?
 
 Стройте API вокруг того, что нужно экранам, а не вокруг таблиц базы. По умолчанию подходит обычный REST; GraphQL окупается, когда многим клиентам нужны разные срезы богатого графа данных; Backend for Frontend (BFF) собирает несколько сервисов в один ответ под экран, и им владеет фронтенд-команда.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73611)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-the-api-contract-between-a-frontend-and-its-backends/)
 
 ### 14. Как бы вы спроектировали дашборд реального времени, который получает сотни обновлений в секунду?
 
 Отвяжите частоту обновлений от частоты рендера: держите входящие данные в сторе вне React, схлопывайте обновления по ключу и рендерьте не чаще раза в кадр (или нескольких раз в секунду), причём только виджеты, чьи данные изменились. Графики с большим числом точек рисуются на canvas, а не в SVG.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73612)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-a-real-time-dashboard-that-receives-hundreds-of-updates/)
 
 ### 15. Как сделать веб-приложение offline-first?
 
 Отдавайте оболочку приложения из кэша service worker, сделайте IndexedDB хранилищем, из которого читает UI, а записи складывайте в outbox, который синхронизируется при появлении сети. Самое сложное здесь разрешение конфликтов, и решать его нужно для каждой сущности вместе с бэкендом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73613)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-make-a-web-app-offline-first/)
 
 ### 16. Как бы вы спроектировали совместный редактор вроде Google Docs, где несколько человек одновременно правят один документ?
 
 Главная задача: сливать одновременные правки так, чтобы копии сошлись, через Operational Transformation на центральном сервере (как в Google Docs) или через CRDT вроде Yjs, который сливает обновления в любом порядке и офлайн. Вокруг: сервер синхронизации на WebSocket, журнал обновлений, presence и личный undo.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73619)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-a-collaborative-editor-like-google-docs-where-several/)
 
 ### 17. Как бы вы спроектировали загрузку больших файлов из браузера: прогресс, отмену, повтор и докачку после обрыва соединения?
 
 Загружайте файл напрямую в объектное хранилище по presigned URL частями, которые грузятся параллельно и повторяются по отдельности, показывайте прогресс по частям через `XMLHttpRequest` и запоминайте готовые части, чтобы после обрыва или перезагрузки докачать файл, а не начинать заново.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73620)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-uploading-large-files-from-the-browser/)
 
 ### 18. Как бы вы спроектировали дизайн-систему и библиотеку компонентов для многих продуктовых команд?
 
 Начните с дизайн-токенов как единого источника цветов, отступов и типографики, постройте поверх доступные примитивы и поставляйте их версионированным пакетом с документацией, визуальными тестами и понятным процессом контрибьюта. Успех определяет внедрение в командах, а не число компонентов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73614)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/how-would-you-design-a-design-system-and-component-library-used-by-many-product/)
 
 ### 19. Как организовать интернационализацию в большом масштабе: десятки локалей, плюралы, языки справа налево и бандлы на локаль?
 
@@ -128,4 +128,4 @@ Long polling держит обычный запрос открытым, пока
 
 Микрофронтенды окупаются, когда много независимых команд выпускают части одного продукта в своём релизном цикле; для одной команды они добавляют затраты без пользы. Делите по бизнес-доменам или маршрутам, интегрируйте на уровне маршрутов или в рантайме через Module Federation и делайте общим как можно меньше.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/#q-73616)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-system-design/when-are-micro-frontends-worth-it/)

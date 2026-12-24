@@ -8,19 +8,19 @@ Local vs global vs server state, Context and its re-render cost, Redux Toolkit, 
 
 Local state belongs to one component or a small subtree (an open dropdown, an input value), global client state is app-wide data the client owns (theme, session, cart), and server state is a cached copy of data the backend owns, which can go stale at any moment.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72801)
+[Full answer →](https://irbisa.com/topic/react-state-management/what-is-the-difference-between-local-global-and-server-state-in-a-react-app/)
 
 ### 2. Explain the one-way data flow in Redux. Why must reducers be pure?
 
 The UI dispatches an action (a plain object that describes what happened), the store runs the reducer `(state, action) => newState`, and subscribed components re-read their part through selectors. Reducers must be pure so that the same state and action always give the same result.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72802)
+[Full answer →](https://irbisa.com/topic/react-state-management/explain-the-one-way-data-flow-in-redux/)
 
 ### 3. Is React Context a replacement for Redux or another state manager?
 
 No. Context is a dependency injection mechanism: it passes a value down the tree but does not store, update or optimize anything. Combined with `useState` or `useReducer` it covers small, rarely changing global state; a store adds selective subscriptions, middleware and devtools.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72803)
+[Full answer →](https://irbisa.com/topic/react-state-management/is-react-context-a-replacement-for-redux-or-another-state-manager/)
 
 ### 4. Find the bug: typing in the search box re-renders every component that reads the current user.
 
@@ -50,7 +50,7 @@ The search query and the user share one context, and the value is a new object o
 
 Redux Toolkit is the official way to write Redux: `configureStore` sets up DevTools, thunks and development checks in one call, and `createSlice` generates the action creators and the reducer from one object, with Immer allowing mutating syntax.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72805)
+[Full answer →](https://irbisa.com/topic/react-state-management/what-does-redux-toolkit-solve-compared-with-hand-written-redux/)
 
 ### 6. Find the bug: dispatching `todosCleared` runs the reducer, but the list stays on screen.
 
@@ -77,25 +77,25 @@ The reducer reassigns the `state` parameter instead of changing the draft or ret
 
 `useSelector` runs the selector after every dispatched action and re-renders the component only if the result changed by reference (`===`). A selector that builds a new array or object each time, such as `state.todos.filter(...)`, therefore re-renders the component on every action in the app.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72807)
+[Full answer →](https://irbisa.com/topic/react-state-management/how-do-useselector-subscriptions-work/)
 
 ### 8. Where do async logic and side effects live in Redux Toolkit?
 
 Not in reducers. Thunks made with `createAsyncThunk` run requests and dispatch `pending`, `fulfilled` and `rejected` actions that slices handle in `extraReducers`; the listener middleware reacts to actions; and for plain data fetching RTK Query replaces both with a cache.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72808)
+[Full answer →](https://irbisa.com/topic/react-state-management/where-do-async-logic-and-side-effects-live-in-redux-toolkit/)
 
 ### 9. What is Redux middleware, and how does `redux-thunk` work under the hood?
 
 A Redux middleware is a function `store => next => action` that wraps `dispatch`: every dispatched action passes through the chain before it reaches the reducers, so a middleware can log it, change or stop it, dispatch other actions or run side effects.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72822)
+[Full answer →](https://irbisa.com/topic/react-state-management/what-is-redux-middleware/)
 
 ### 10. What is RTK Query, and when would you pick it over TanStack Query?
 
 RTK Query is the data-fetching and caching layer built into Redux Toolkit: you describe endpoints in `createApi`, it generates hooks, and the cache lives in the Redux store. Pick it when the app already uses Redux; without Redux, TanStack Query is the usual default.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72809)
+[Full answer →](https://irbisa.com/topic/react-state-management/what-is-rtk-query/)
 
 ### 11. How do you store relational or list data in Redux, and what does `createEntityAdapter` give you?
 
@@ -107,7 +107,7 @@ Store collections normalized: each entity exactly once in an `entities` map keye
 
 Zustand is a small hook-based store: `create` returns a hook, state and actions live in one object, and components subscribe with a selector. It needs no provider, no actions or reducers and much less code than Redux Toolkit, at the cost of fewer conventions.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72811)
+[Full answer →](https://irbisa.com/topic/react-state-management/what-is-zustand-and-how-does-it-differ-from-redux-toolkit/)
 
 ### 13. Find the bug: after upgrading to Zustand 5, this component crashes with "Maximum update depth exceeded".
 
@@ -137,7 +137,7 @@ In Jotai, state is many small atoms instead of one tree: a component subscribes 
 
 MobX makes state observable, records which observables each component reads during render, and re-renders exactly those components when the values change. Redux keeps one immutable state tree that only dispatched actions change through pure reducers, and components subscribe through selectors.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72819)
+[Full answer →](https://irbisa.com/topic/react-state-management/what-is-mobx-and-how-does-its-observable-model-differ-from-redux/)
 
 ### 16. How do you persist store state across page reloads, and what can go wrong?
 
@@ -149,13 +149,13 @@ Use the store's persistence middleware, such as Zustand's `persist` or `redux-pe
 
 Put state in the URL when a user would expect to share it, bookmark it or go back to it: search queries, filters, sorting, pagination, the selected tab or the open item. The URL then becomes the source of truth, and components read it instead of copying it.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72815)
+[Full answer →](https://irbisa.com/topic/react-state-management/when-should-state-live-in-the-url-instead-of-in-react-state-or-a-store/)
 
 ### 18. Why is copying API responses into Redux or Context usually an anti-pattern, and what do you use instead?
 
 Server data is a cache of something the backend owns, so it needs loading and error states, deduplication, refetching, invalidation and garbage collection. Putting it into a global store means writing that cache by hand; TanStack Query or RTK Query already implements it.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72816)
+[Full answer →](https://irbisa.com/topic/react-state-management/why-is-copying-api-responses-into-redux-or-context-usually-an-anti-pattern/)
 
 ### 19. How do you keep a store maintainable in a large app with many features and teams?
 
@@ -179,4 +179,4 @@ When a flow has several steps and events that are valid only in some of them: a 
 
 Classify the state first, then pick the lightest tool per category: local state in components, server state in a query cache, shareable view state in the URL, and a store only for the client-owned global state that remains. Many apps end up with a small store or none at all.
 
-[Full answer →](https://irbisa.com/topic/react-state-management/#q-72818)
+[Full answer →](https://irbisa.com/topic/react-state-management/how-would-you-choose-a-state-management-approach-for-a-new-react-app/)

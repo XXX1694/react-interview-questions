@@ -8,43 +8,43 @@ React Router v7, вложенные маршруты и layout, params и search
 
 При клиентском роутинге приложение перехватывает клики по ссылкам, меняет URL через History API (`history.pushState`) и рендерит подходящие компоненты без полной перезагрузки страницы. При серверной навигации для каждого URL запрашивается новый HTML-документ.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72901)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-is-client-side-routing/)
 
 ### 2. Как настроить роутинг в React Router v7 и какие у него есть три режима?
 
 React Router v7 работает в декларативном режиме (`<BrowserRouter>` с `<Routes>`), в data-режиме (`createBrowserRouter` и `RouterProvider`, которые добавляют лоадеры, экшены и состояния ожидания) или во фреймворк-режиме (бывший Remix: Vite-плагин, роуты из файлов, SSR и сгенерированные типы).
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72902)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-set-up-routing-in-react-router-v7/)
 
 ### 3. Чем отличаются `<Link>`, `<NavLink>` и `useNavigate` и почему не стоит использовать обычный `<a href>`?
 
 `<Link>` рендерит `<a>`, который выполняет навигацию на клиенте, `<NavLink>` представляет собой `<Link>`, знающий, активен ли он (для меню и вкладок), а `useNavigate` переходит из кода, например после сабмита. Обычный `<a href>` перезагружает всю страницу и теряет состояние приложения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72903)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-is-the-difference-between-link-navlink-and-usenavigate/)
 
 ### 4. Как в React Router работают вложенные роуты и лейауты и что делает `<Outlet>`?
 
 Дочерние роуты вкладываются в родительский, а родитель рендерит `<Outlet />` там, где должен появиться совпавший потомок. Сегменты URL складываются, родительский лейаут остаётся смонтированным при переходах между потомками, а `index`-роут заполняет outlet на собственном пути родителя.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72904)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-nested-routes-and-layouts-work-in-react-router/)
 
 ### 5. Как в React Router объявить и прочитать динамические параметры URL?
 
 Отметьте сегмент двоеточием в пути (`users/:userId`) и читайте его через `useParams()` в компоненте или из `params` в лоадере. Параметры всегда приходят строками или `undefined`, поэтому перед использованием их нужно распарсить и проверить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72905)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-define-and-read-dynamic-url-params-in-react-router/)
 
 ### 6. Чем отличаются browser-, hash- и memory-роутеры и почему обновлённая глубокая ссылка на статическом хостинге отдаёт 404?
 
 `createBrowserRouter` использует настоящие пути через History API, `createHashRouter` держит маршрут после `#`, и сервер его не видит, а `createMemoryRouter` хранит историю в памяти для тестов и виджетов. Обновлённая глубокая ссылка отдаёт 404, потому что сервер ищет файл по этому пути.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72906)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-is-the-difference-between-browser-hash-and-memory-routers/)
 
 ### 7. Как читать и обновлять search params через `useSearchParams`?
 
 `useSearchParams()` возвращает `URLSearchParams` для текущей строки запроса и сеттер, который выполняет навигацию на новую строку. Читайте значения через `get` на каждом рендере и пишите через сеттер: так URL остаётся единственным источником правды для фильтров, сортировки и пагинации.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72907)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-read-and-update-search-params-with-usesearchparams/)
 
 ### 8. Найдите баг: выбор сортировки стирает из URL поисковый запрос и номер страницы.
 
@@ -71,13 +71,13 @@ function SortSelect() {
 
 Лоадер представляет собой функцию роута, которую роутер вызывает с `params` и `request` до рендера этого роута; компонент читает результат через `useLoaderData()`. Данные для всех совпавших роутов начинают грузиться параллельно в момент навигации, а не после монтирования каждого компонента.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72909)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-are-loaders-in-react-router/)
 
 ### 10. Что такое экшены и `<Form>` в React Router и что происходит после отправки формы?
 
 Экшен представляет собой функцию роута, которая обрабатывает не-GET отправку: `<Form method="post">` сериализует поля, роутер вызывает `action` роута с `request`, а когда он завершится, все лоадеры на странице ревалидируются, и UI показывает свежие данные без ручного перезапроса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72910)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-are-actions-and-form-in-react-router/)
 
 ### 11. Найдите баг: при переходе с `/users/1/edit` на `/users/2/edit` URL меняется, но форма по-прежнему показывает имя и email пользователя 1.
 
@@ -105,7 +105,7 @@ export function EditUser() {
 
 Оберните приватные роуты в layout-роут, который проверяет сессию и либо рендерит `<Outlet />`, либо перенаправляет на страницу входа, запомнив, куда шёл пользователь. В data-режиме проверяйте в лоадере или middleware и делайте `throw redirect('/login')`, тогда приватная страница не отрендерится.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72911)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-implement-protected-routes-in-react-router/)
 
 ### 13. Найдите баг: страница аккаунта на мгновение появляется на экране, прежде чем разлогиненного пользователя перенаправит на страницу входа.
 
@@ -130,19 +130,19 @@ Guard всегда рендерит `<Outlet />` и делает редирек�
 
 Нужны два механизма для двух видов ухода: `useBlocker` останавливает навигацию внутри приложения (ссылки, `navigate`, «Назад» и «Вперёд») и позволяет показать собственный диалог; обработчик `beforeunload` покрывает перезагрузку, закрытие вкладки и ввод другого адреса, где браузер показывает свой диалог подтверждения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72920)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-warn-the-user-before-leaving-a-page-with-unsaved-changes-in-react/)
 
 ### 15. Как разделить код по роутам в React Router?
 
 Загружайте код роута, только когда его посещают: в data-режиме используйте свойство роута `lazy`, которое импортирует компонент, лоадер и экшен при навигации; в декларативном режиме оборачивайте компоненты `React.lazy` в `<Suspense>`. Фреймворк-режим разделяет каждый роут автоматически.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72913)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-code-split-by-route-in-react-router/)
 
 ### 16. Как обрабатывать ошибки и страницы 404 в React Router?
 
 Задайте роутам `ErrorBoundary` (или `errorElement`): всё, что бросили в лоадере, экшене или рендере роута, покажет его вместо роута внутри родительского лейаута. Для ожидаемых ошибок бросайте `Response` или `data()` со статусом, а для неизвестных URL добавьте catch-all роут `*`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72914)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/how-do-you-handle-errors-and-404-pages-in-react-router/)
 
 ### 17. Как показать состояние ожидания при навигации и не дать медленному лоадеру заблокировать страницу?
 
@@ -160,7 +160,7 @@ Guard всегда рендерит `<Outlet />` и делает редирек�
 
 Для приложений, включивших все future-флаги v6, переход на v7 не ломает код: пакеты объединены в `react-router`, Remix стал его фреймворк-режимом, а лоадеры возвращают обычные объекты вместо `json()`. Мигрируют так: включают в v6 все флаги `v7_`, исправляют предупреждения, затем меняют импорты.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72916)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-changed-in-react-router-v7-compared-with-v6/)
 
 ### 20. Что происходит с выполняющимися лоадерами, когда пользователь снова переходит на другую страницу, и как React Router решает, что ревалидировать?
 
@@ -172,4 +172,4 @@ React Router оставляет только последнюю навигаци
 
 Фреймворк-режим объединяет React Router и бывший Remix: Vite-плагин с `routes.ts`, серверные `loader` и `action`, SSR, пререндер или сборку SPA, разделение кода и сгенерированные типы роутов. Его выбирают для фулстек- или SEO-критичного приложения на веб-стандартных `Request` и `Response`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-routing/#q-72918)
+[Полный ответ →](https://irbisa.com/ru/topic/react-routing/what-does-react-router-framework-mode-add/)

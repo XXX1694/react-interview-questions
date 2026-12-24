@@ -8,67 +8,67 @@
 
 Представьте себя через **то, что видят пользователи**: продукт, который вы делаете сейчас, и вашу часть в нём, прошлую работу, которая привела вас сюда, и почему следующей стала эта фронтенд-роль.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76701)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/introduce-yourself-as-a-frontend-developer/)
 
 ### 2. Из-за чего вы уходите из текущей компании и чем вас привлекла наша фронтенд-команда?
 
 Дайте одну **причину в терминах роста** и два конкретных наблюдения о продукте этой компании или её фронтенд-практиках, чтобы переход звучал продуманно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76702)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/what-has-you-leaving-your-current-company/)
 
 ### 3. Если бы мы открыли одну страницу, сделанную вами, какую стоило бы выбрать и какая часть в ней ваша?
 
 Выберите проект, где **пользователи почувствовали разницу**, например страница стала быстрее или форма проще, объясните, что вы сделали сами, и подтвердите эффект A/B-тестом или метрикой.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76703)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/if-we-opened-one-page-you-built-which-one-should-it-be/)
 
 ### 4. Какие у вас сильные стороны как у фронтенд-инженера и в чём вы слабее?
 
 Выберите две вещи, которые вы делаете **заметно лучше большинства фронтендеров**, подтвердите каждую проектом, а затем признайте один пробел, с которым роль может мириться, и опишите план по нему.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76704)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/what-would-you-say-are-your-strengths-as-a-frontend-engineer/)
 
 ### 5. На какую вилку вы рассчитываете на этой фронтенд-позиции?
 
 Ответьте **вилкой на основе исследования** для фронтенд-инженеров вашего уровня, ясно скажите, это сумма на руки или до вычетов и за месяц она или за год, и отметьте, что бенефиты и опционы могут её сдвинуть.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76705)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/what-pay-range-are-you-expecting-for-this-frontend-position/)
 
 ### 6. Что бы вы хотели спросить о нашей фронтенд-команде, пока мы не закончили?
 
 Превратите последние минуты в **проверку продуктовой культуры**: кто решает, что выходит, как измеряют качество и как дизайн работает вместе с разработкой.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76706)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/before-we-finish-what-do-you-want-to-find-out-about-the-frontend-team/)
 
 ### 7. Какой фронтенд-баг дольше всего не удавалось воспроизвести и что в итоге помогло?
 
 Выберите баг, который **зависел от окружения пользователя**, например браузера, часового пояса или сети, и объясните, как вы его воспроизвели, что его вызывало и какой тест теперь его покрывает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76707)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/which-frontend-bug-took-you-the-longest-to-reproduce/)
 
 ### 8. Расскажите о регрессии Core Web Vitals, которую вы поймали. Как нашли и исправили?
 
 Покажите, что вы **измеряли до того, как исправлять**: где проявилась регрессия, как профилирование привело к причине, само исправление и защита, которая поймает следующую регрессию раньше.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76708)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/tell-me-about-a-core-web-vitals-regression-you-caught/)
 
 ### 9. Вы выкатили баг на сайт. Как быстро его откатили и что теперь не пропускает такие баги?
 
 Выберите **баг, который выпустили вы сами**, с небольшими последствиями, опишите откат или патч и сколько это заняло, и закончите проверкой, которая теперь ловит такие баги раньше пользователей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76709)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/you-shipped-a-bug-to-the-web/)
 
 ### 10. Опишите разногласие с коллегой по поводу архитектуры фронтенда. Как вы его уладили?
 
 Опишите спор об архитектуре фронтенда, где **небольшой эксперимент** решил то, что не решило обсуждение, что в итоге решили и как вы продолжили работать вместе.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76710)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/describe-a-disagreement-you-had-with-a-colleague-over-frontend-architecture/)
 
 ### 11. Дизайн ещё меняется, а дедлайн зафиксирован. Как вы оцениваете работу и что говорите, когда видите, что не успеваете?
 
 Оценивайте только по **согласованным макетам со всеми нарисованными состояниями**, разбивайте работу на небольшие части с адаптивной вёрсткой, доступностью и тестами и сообщайте о сдвиге заранее, вместе с вариантами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76711)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/designs-are-still-moving-and-the-deadline-is-fixed/)
 
 ### 12. Продукт хочет запустить A/B-тест или изменение UI, которое, по-вашему, вредит пользователям. Как вы возражали?
 
@@ -86,13 +86,13 @@
 
 Покажите, что вы **ищете обратную связь не только от инженеров**, но и от дизайнеров и QA, а ваши собственные комментарии на ревью называют последствия для пользователей или кода и предлагают решение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76714)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/who-gives-you-feedback-besides-other-engineers/)
 
 ### 15. Какую привычку во фронтенде вы изменили у джуниора или во всей команде и как?
 
 Расскажите, как вы **изменили привычку**, а не просто поправили код: что джуниор или команда делали снова и снова, как вы показали лучший способ на их же задачах и какое правило линтера или документ это закрепляет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/#q-76715)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-behavioral-interview/which-frontend-habit-have-you-changed-in-a-junior-developer-or-across-the-team/)
 
 ### 16. Фронтенд оброс долгом, который тормозит всех, например устаревшей сборкой или запутанным деревом компонентов. Как вы добились, чтобы продукт одобрил расчистку?
 

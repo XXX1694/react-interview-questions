@@ -8,49 +8,49 @@ useEffect и зависимости, cleanup, гонки запросов, ко�
 
 `useEffect` синхронизирует компонент с чем-то за пределами React: подпиской, таймером, браузерным API, сетевым соединением. Он выполняется после того, как React закоммитил рендер на экран: сначала после монтирования, затем после каждого рендера, в котором изменилась одна из его зависимостей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72301)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/what-is-useeffect-for/)
 
 ### 2. Как работает массив зависимостей `useEffect`: без массива, с пустым массивом и со списком значений?
 
 Без массива эффект выполняется после каждого рендера; с `[]` он выполняется один раз после монтирования, плюс очистка при размонтировании; с `[a, b]` он выполняется после монтирования и после каждого рендера, в котором изменились `a` или `b`. React сравнивает каждую зависимость с предыдущим значением через `Object.is`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72302)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/how-does-the-dependency-array-of-useeffect-work/)
 
 ### 3. Что такое функция очистки (cleanup) у эффекта и когда React её вызывает?
 
 Функция очистки возвращается из эффекта и отменяет то, что эффект настроил: отписывается, очищает таймер, отменяет запрос. React вызывает её перед повторным запуском эффекта с новыми зависимостями и один раз при размонтировании компонента.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72303)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/what-is-the-cleanup-function-of-an-effect/)
 
 ### 4. Что такое `useRef` и чем он отличается от стейта?
 
 `useRef(initial)` возвращает изменяемый объект `{ current }`, который живёт столько же, сколько компонент, и сохраняет ту же идентичность между рендерами. Изменение `ref.current` не вызывает ререндер, поэтому в ref хранят значения, которые не выводятся на экран, а в стейте хранят те, что выводятся.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72304)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/what-is-useref-and-how-is-it-different-from-state/)
 
 ### 5. Как получить доступ к DOM-элементу через ref и как передать ref в свой компонент в React 19?
 
 Создайте ref через `useRef<HTMLInputElement>(null)` и передайте его в проп `ref` элемента; после коммита `ref.current` содержит DOM-узел, а при размонтировании снова становится `null`. В React 19 функциональный компонент получает `ref` как обычный проп, поэтому `forwardRef` больше не нужен.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72305)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/how-do-you-access-a-dom-element-through-a-ref/)
 
 ### 6. Почему в режиме разработки эффекты срабатывают дважды и что с этим делать?
 
 В режиме разработки `<StrictMode>` монтирует каждый компонент, размонтирует и монтирует снова, поэтому каждый эффект проходит цикл: запуск, очистка, запуск. Это намеренный стресс-тест: если второй запуск что-то ломает, у эффекта нет правильной очистки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72306)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/why-do-effects-run-twice-in-development/)
 
 ### 7. Что такое гонка (race condition) при загрузке данных в `useEffect` и как её предотвратить?
 
 Когда зависимость быстро меняется (ввод в поиске, переключение вкладок), в полёте оказывается несколько запросов, и более медленный старый ответ может прийти последним и перезаписать новый. Исправление: очистка, которая игнорирует или отменяет запрос предыдущего запуска.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72307)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/what-is-a-race-condition-when-fetching-data-in-useeffect/)
 
 ### 8. Когда эффект не нужен и что использовать вместо него?
 
 Эффект не нужен, когда не задействовано ничего за пределами React: данные, которые можно вычислить из пропсов или стейта, вычисляют во время рендера, а работу, вызванную действием пользователя, кладут в обработчик события. Эффекты нужны для синхронизации с внешними системами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72308)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/when-do-you-not-need-an-effect/)
 
 ### 9. Найдите баг: этот эффект крутится в бесконечном цикле и без остановки шлёт запросы.
 
@@ -141,7 +141,7 @@ function Ticker() {
 
 `useLayoutEffect` выполняется синхронно после того, как React обновил DOM, но до того, как браузер отрисует кадр; `useEffect` обычно выполняется после отрисовки. Layout-версия нужна, только когда DOM надо измерить и поправить до того, как пользователь увидит кадр, например при позиционировании тултипа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72313)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/what-is-the-difference-between-useeffect-and-uselayouteffect/)
 
 ### 15. Что такое `useImperativeHandle` и когда стоит открывать методы через ref?
 
@@ -153,19 +153,19 @@ function Ticker() {
 
 Пока меню открыто, слушайте `pointerdown` на `document` и закрывайте меню, если цель события находится вне его (`!ref.current.contains(e.target)`). Добавляйте слушатель в эффекте, который зависит от `open`, и снимайте его в функции очистки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72318)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/how-do-you-close-a-dropdown-when-the-user-clicks-outside-it/)
 
 ### 17. Как использовать внутри React-компонента библиотеку, которая сама управляет своим DOM, например карту или график?
 
 Отрендерите пустой контейнер с ref, создайте экземпляр библиотеки в эффекте, храните его в ref и уничтожайте в функции очистки. React владеет только контейнером; изменения пропсов доходят до экземпляра через его собственный API в отдельных эффектах, а не через пересоздание.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72319)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/how-do-you-use-a-library-that-owns-its-own-dom-such-as-a-map-or-a-chart-inside/)
 
 ### 18. Как читать актуальные пропсы или стейт внутри эффекта, не перезапуская его, и что такое `useEffectEvent`?
 
 Вынесите нереактивную часть в событие эффекта: `const onConnected = useEffectEvent(() => showNotification(theme))`. Оно всегда видит актуальные пропсы и стейт, но не считается зависимостью, поэтому эффект перезапускается только из-за значений, на которые он действительно должен реагировать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/#q-72315)
+[Полный ответ →](https://irbisa.com/ru/topic/react-effects-refs/how-do-you-read-the-latest-props-or-state-inside-an-effect-without-re-running/)
 
 ### 19. Что такое колбэк-рефы и что в них изменилось в React 19?
 
