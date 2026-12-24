@@ -8,19 +8,19 @@
 
 Локальное состояние принадлежит одному компоненту или небольшому поддереву (открытый дропдаун, значение инпута), глобальное клиентское описывает общие данные, которыми владеет клиент (тема, сессия, корзина), а серверное хранит кэшированную копию данных бэкенда и может устареть в любой момент.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72801)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/what-is-the-difference-between-local-global-and-server-state-in-a-react-app/)
 
 ### 2. Объясните однонаправленный поток данных в Redux. Почему редьюсеры должны быть чистыми?
 
 UI диспатчит экшен (обычный объект, который описывает, что произошло), стор вызывает редьюсер `(state, action) => newState`, а подписанные компоненты заново читают свою часть через селекторы. Редьюсеры должны быть чистыми, чтобы одинаковые состояние и экшен всегда давали одинаковый результат.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72802)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/explain-the-one-way-data-flow-in-redux/)
 
 ### 3. Может ли React Context заменить Redux или другой стейт-менеджер?
 
 Нет. Context служит механизмом внедрения зависимостей: он передаёт значение вниз по дереву, но ничего не хранит, не обновляет и не оптимизирует. С `useState` или `useReducer` он закрывает небольшое, редко меняющееся глобальное состояние; стор добавляет выборочные подписки, middleware и devtools.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72803)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/is-react-context-a-replacement-for-redux-or-another-state-manager/)
 
 ### 4. Найдите баг: ввод в поле поиска перерендеривает каждый компонент, который читает текущего пользователя.
 
@@ -50,7 +50,7 @@ function Avatar() {
 
 Redux Toolkit представляет собой официальный способ писать на Redux: `configureStore` одним вызовом подключает DevTools, thunk-и и проверки для разработки, а `createSlice` генерирует экшен-криэйторы и редьюсер из одного объекта, причём Immer разрешает мутирующий синтаксис.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72805)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/what-does-redux-toolkit-solve-compared-with-hand-written-redux/)
 
 ### 6. Найдите баг: диспатч `todosCleared` запускает редьюсер, но список остаётся на экране.
 
@@ -77,25 +77,25 @@ const todosSlice = createSlice({
 
 `useSelector` вызывает селектор после каждого экшена и перерендеривает компонент, только если результат изменился по ссылке (`===`). Поэтому селектор, который каждый раз строит новый массив или объект, например `state.todos.filter(...)`, перерендеривает компонент на каждый экшен в приложении.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72807)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/how-do-useselector-subscriptions-work/)
 
 ### 8. Где в Redux Toolkit живут асинхронная логика и побочные эффекты?
 
 Не в редьюсерах. Thunk-и из `createAsyncThunk` выполняют запросы и диспатчат экшены `pending`, `fulfilled` и `rejected`, которые слайсы обрабатывают в `extraReducers`; listener middleware реагирует на экшены; а для обычной загрузки данных RTK Query заменяет и то и другое кэшем.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72808)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/where-do-async-logic-and-side-effects-live-in-redux-toolkit/)
 
 ### 9. Что такое middleware в Redux и как `redux-thunk` устроен изнутри?
 
 Middleware в Redux представляет собой функцию `store => next => action`, которая оборачивает `dispatch`: каждый отправленный экшен проходит через цепочку, прежде чем попасть в редьюсеры, поэтому middleware может залогировать его, изменить или остановить, отправить другие экшены или выполнить побочные эффекты.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72822)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/what-is-redux-middleware/)
 
 ### 10. Что такое RTK Query и когда выбирать его вместо TanStack Query?
 
 RTK Query представляет собой слой загрузки и кэширования данных, встроенный в Redux Toolkit: вы описываете эндпоинты в `createApi`, он генерирует хуки, а кэш живёт в Redux-сторе. Выбирайте его, если приложение уже на Redux; без Redux обычным выбором по умолчанию остаётся TanStack Query.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72809)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/what-is-rtk-query/)
 
 ### 11. Как хранить в Redux связанные данные и списки и что даёт `createEntityAdapter`?
 
@@ -107,7 +107,7 @@ RTK Query представляет собой слой загрузки и кэ�
 
 Zustand представляет собой маленький стор на хуках: `create` возвращает хук, состояние и экшены живут в одном объекте, а компоненты подписываются через селектор. Ему не нужны провайдер, экшены и редьюсеры, и кода выходит гораздо меньше, чем с Redux Toolkit, ценой меньшего числа соглашений.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72811)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/what-is-zustand-and-how-does-it-differ-from-redux-toolkit/)
 
 ### 13. Найдите баг: после обновления до Zustand 5 этот компонент падает с ошибкой «Maximum update depth exceeded».
 
@@ -137,7 +137,7 @@ function CartSummary() {
 
 MobX делает состояние наблюдаемым (observable), запоминает, какие observable-значения каждый компонент читает во время рендера, и перерендеривает ровно эти компоненты, когда значения меняются. Redux хранит одно иммутабельное дерево состояния, которое меняют только отправленные экшены через чистые редьюсеры, а компоненты подписываются через селекторы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72819)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/what-is-mobx-and-how-does-its-observable-model-differ-from-redux/)
 
 ### 16. Как сохранять состояние стора между перезагрузками страницы и что может пойти не так?
 
@@ -149,13 +149,13 @@ MobX делает состояние наблюдаемым (observable), зап
 
 Кладите состояние в URL, когда пользователь ожидает, что им можно поделиться, сохранить в закладки или вернуться к нему: поисковый запрос, фильтры, сортировка, пагинация, выбранная вкладка или открытый элемент. Тогда URL становится источником правды, и компоненты читают его, а не копируют.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72815)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/when-should-state-live-in-the-url-instead-of-in-react-state-or-a-store/)
 
 ### 18. Почему копировать ответы API в Redux или Context обычно считается антипаттерном и что использовать вместо этого?
 
 Серверные данные представляют собой кэш того, чем владеет бэкенд, поэтому им нужны состояния загрузки и ошибки, дедупликация, перезапрос, инвалидация и сборка мусора. Положив их в глобальный стор, вы пишете этот кэш вручную, хотя в TanStack Query или RTK Query он уже реализован.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72816)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/why-is-copying-api-responses-into-redux-or-context-usually-an-anti-pattern/)
 
 ### 19. Как сохранить стор поддерживаемым в большом приложении со множеством фич и команд?
 
@@ -179,4 +179,4 @@ MobX делает состояние наблюдаемым (observable), зап
 
 Сначала классифицируйте состояние и для каждой категории возьмите самый лёгкий инструмент: локальное в компонентах, серверное в кэше запросов, состояние экрана для ссылок в URL, а стор только для оставшегося клиентского глобального состояния. Многим приложениям хватает маленького стора или никакого.
 
-[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/#q-72818)
+[Полный ответ →](https://irbisa.com/ru/topic/react-state-management/how-would-you-choose-a-state-management-approach-for-a-new-react-app/)

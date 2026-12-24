@@ -8,43 +8,43 @@
 
 Инкапсуляция прячет состояние объекта за его методами, абстракция показывает, что объект делает, а не как, наследование позволяет подклассу переиспользовать код класса, а полиморфизм позволяет одному вызову работать с любым объектом подходящего типа. В TypeScript все четыре работают поверх прототипов JavaScript.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75701)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-are-the-four-principles-of-oop/)
 
 ### 2. Чем `private` отличается от `#private` в классе TypeScript и что добавляют `protected` и `readonly`?
 
 `private` остаётся проверкой TypeScript, которая исчезает после компиляции, поэтому в рантайме поле становится обычным свойством. `#private` объявляет приватное поле JavaScript, и его защищает сам движок. `protected` дополнительно открывает член класса для подклассов, а `readonly` запрещает присваивать его после конструктора.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75702)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-is-the-difference-between-private-and-private-in-a-typescript-class/)
 
 ### 3. Когда в TypeScript использовать абстрактный класс, а когда интерфейс?
 
 Интерфейс задаёт только контракт: форму без кода, которая исчезает после компиляции. Абстрактный класс остаётся настоящим классом, экземпляр которого создать нельзя: он может хранить поля и реализованные методы для подклассов. По умолчанию берите интерфейс, а абстрактный класс, когда у подклассов есть настоящий общий код.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75703)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/when-do-you-use-an-abstract-class-and-when-an-interface-in-typescript/)
 
 ### 4. Что означают DRY, KISS и YAGNI и когда устранение дублирования делает фронтенд-код хуже?
 
 DRY (don't repeat yourself) требует, чтобы каждое знание жило в одном месте, KISS (keep it simple) велит выбирать самое простое работающее решение, а YAGNI (you aren't gonna need it) запрещает строить под воображаемые потребности. Слияние дублей вредит, когда копии лишь похожи внешне.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75704)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-do-dry-kiss-and-yagni-mean/)
 
 ### 5. Что означают слабая связанность (low coupling) и сильная связность (high cohesion) во фронтенд-коде и как распознать код, где нет ни того, ни другого?
 
 Связанность (coupling) показывает, насколько модуль зависит от деталей других модулей; связность (cohesion) показывает, насколько код внутри одного модуля относится к одному делу. Нужны слабая связанность и сильная связность: тогда изменение остаётся в одном месте, а у каждого модуля одна понятная задача.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75705)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-do-low-coupling-and-high-cohesion-mean-in-a-frontend-codebase/)
 
 ### 6. Почему в коде на TypeScript композицию обычно предпочитают наследованию и когда наследоваться от класса всё же правильно?
 
 Наследование привязывает подкласс к внутреннему устройству родителя, поэтому изменение базового класса может сломать подклассы, которых он никогда не видел, а иерархия допускает только одну ось вариаций. Композиция держит части и пользуется их публичным API. Наследуйтесь, когда этого ждёт платформа: `Error`, `HTMLElement`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75706)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/why-is-composition-usually-preferred-over-inheritance-in-typescript-code/)
 
 ### 7. Что говорят пять принципов SOLID и как каждый выглядит в обычном TypeScript: в сервисах, API-клиентах и валидаторах?
 
 SOLID объединяет пять правил проектирования: единственная ответственность, открытость/закрытость, подстановка Лисков, разделение интерфейсов и инверсия зависимостей. В TypeScript они относятся к модулям и функциям не меньше, чем к классам.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75707)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-are-the-five-solid-principles/)
 
 ### 8. `GuestCart` наследует `Cart` и бросает ошибку из `checkout()`. Какой принцип SOLID он нарушает и как исправить дизайн?
 
@@ -74,19 +74,19 @@ async function buyNow(cart: Cart, item: CartItem, api: OrdersApi) {
 
 Паттерн Module прячет состояние в замыкании и открывает публичный API; Singleton гарантирует один экземпляр с одной глобальной точкой доступа. ES-модуль делает и то и другое: его область видимости верхнего уровня приватна, и он выполняется один раз, поэтому каждый импортирующий файл получает один и тот же экспортированный объект.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75709)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-are-the-module-and-singleton-patterns/)
 
 ### 10. Что такое паттерн Factory и как с помощью фабрики создавать нужный API-клиент для каждого окружения?
 
 Фабрикой называют функцию или метод, который создаёт объекты и возвращает их как интерфейс, поэтому вызывающий код никогда не называет конкретный класс. `createApiClient(env)` возвращает продакшен-клиент, клиент для стейджинга или фейк в памяти для тестов, и только фабрика знает, какой именно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75710)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-is-the-factory-pattern/)
 
 ### 11. Чем паттерн Adapter отличается от Facade и где во фронтенд-приложении применяется каждый из них?
 
 Адаптер превращает один интерфейс в тот, которого ждёт ваш код, например DTO бэкенда или SDK в ваши собственные типы. Фасад ставит один простой интерфейс перед несколькими частями, например `users.search()` поверх URL, авторизации, JSON и ошибок. Первый меняет форму, второй прячет сложность.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75711)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-is-the-difference-between-the-adapter-and-facade-patterns/)
 
 ### 12. Что такое паттерн Proxy и чем он отличается от объекта `Proxy` в JavaScript?
 
@@ -98,13 +98,13 @@ async function buyNow(cart: Cart, item: CartItem, api: OrdersApi) {
 
 Декоратор оборачивает объект или функцию в другой объект с тем же интерфейсом и добавляет поведение вокруг вызова: логирование, замер времени, кэширование, повторы. В TypeScript его обычно пишут функцией высшего порядка; синтаксис `@decorator` (TypeScript 5.0+, из предложения TC39) делает то же для членов класса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75713)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-is-the-decorator-pattern/)
 
 ### 14. Чем паттерн Observer отличается от publish/subscribe и где во фронтенд-коде встречается каждый из них?
 
 В Observer субъект сам хранит список наблюдателей и вызывает их, поэтому каждый наблюдатель подписывается на конкретный объект. В publish/subscribe между ними стоит брокер или канал: издатели и подписчики знают только имя темы или канала, но не друг друга.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75714)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-is-the-difference-between-the-observer-pattern-and-publish-subscribe/)
 
 ### 15. Найдите баг: `destroy()` вызывает `off`, но каждая закрытая панель поиска продолжает перерисовываться при каждом изменении стора.
 
@@ -137,28 +137,28 @@ class SearchPanel {
 
 Strategy делает алгоритм заменяемым: вызывающий передаёт, как считать цену, сортировать или валидировать. Command превращает запрос в значение, поэтому его можно поставить в очередь, записать в лог, повторить или отменить. С функциями первого класса стратегия становится функцией, а команда функцией или обычным объектом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75717)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-are-the-strategy-and-command-patterns/)
 
 ### 18. Какие классические паттерны проектирования JavaScript делает тривиальными благодаря функциям первого класса, замыканиям и модулям, а какие всё ещё требуют проектирования?
 
 Многие паттерны сводятся к возможности языка: Strategy и Command становятся функциями, Singleton и Module превращаются в ES-модуль, Iterator в протокол итерации. Adapter, Facade, Proxy и Mediator по-прежнему требуют проектирования, потому что они решают, как части соединяются.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75718)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/which-classic-design-patterns-does-javascript-make-trivial-with-first-class/)
 
 ### 19. Что такое MVC и MVVM и как их роли ложатся на React-приложение?
 
 MVC делит приложение на модель (данные и правила), представление и контроллер, который превращает ввод в изменения модели; MVVM заменяет контроллер на view model с готовым к показу состоянием и командами. В React представлением служат компоненты, а роль view model часто играет кастомный хук.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75721)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/what-are-mvc-and-mvvm/)
 
 ### 20. Как применить инверсию зависимостей к слою API фронтенда (порты и адаптеры) и когда это не стоит усилий?
 
 Пусть бизнес-код владеет нужным ему интерфейсом (портом вроде `OrdersGateway` в своих типах), а код для HTTP, GraphQL или памяти пишется адаптерами, которые его реализуют. Тогда домен никогда не импортирует `fetch`, axios или DTO бэкенда, а адаптер выбирает точка входа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75719)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/how-do-you-apply-dependency-inversion-to-a-frontends-api-layer-ports/)
 
 ### 21. Какие антипаттерны чаще всего встречаются во фронтенд-кодовых базах (god store, свалка `utils`, неверная абстракция) и как выбраться из них рефакторингом?
 
 Обычная тройка: god object, который читают и пишут все фичи, папка `utils` без единого назначения и общий компонент, подогнанный флагами под случаи, для которых его не делали. Рефакторьте маленькими шагами под тестами, по одной ответственности за раз, сохраняя старую точку входа, пока вызывающие не переедут.
 
-[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/#q-75720)
+[Полный ответ →](https://irbisa.com/ru/topic/frontend-design-patterns/which-anti-patterns-do-you-meet-most-in-frontend-codebases-a-god-store-a-utils/)

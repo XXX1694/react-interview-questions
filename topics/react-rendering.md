@@ -8,19 +8,19 @@ What triggers a render, render vs commit, reconciliation and keys, Fiber, concur
 
 A component renders when its own state changes, when its parent renders, or when a context it reads changes. A change of props is not a trigger by itself: props only change because the parent rendered.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73101)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-causes-a-react-component-to-re-render/)
 
 ### 2. What is the difference between a React element, a component and a component instance?
 
 A component is the function you write; an element is the plain, immutable object (`type`, `props`, `key`) that JSX creates to describe what to render; an instance is what React keeps for an element mounted at a position in the tree, a fiber that holds its state, hooks and effects.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73102)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-is-the-difference-between-a-react-element-a-component-and-a-component/)
 
 ### 3. What is the difference between the render phase and the commit phase in React?
 
 In the render phase React calls your components and works out what changed; in the commit phase it applies those changes to the DOM and runs refs and effects. Render must be pure because it can be paused, repeated or thrown away; commit is synchronous and always runs to completion.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73103)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-is-the-difference-between-the-render-phase-and-the-commit-phase-in-react/)
 
 ### 4. In what order do these logs appear on mount (without `StrictMode`), and why?
 
@@ -48,7 +48,7 @@ function Parent() {
 
 Reconciliation compares the element tree of a new render with the previous one to decide which DOM nodes to keep, update or replace. React makes it O(n) with two heuristics: an element of a different type means a different subtree, and `key` identifies children across renders.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73105)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-is-reconciliation-and-which-heuristics-does-react-use-to-diff-two-element/)
 
 ### 6. How many times does `Expensive` log after the button is clicked three times, and why?
 
@@ -87,37 +87,37 @@ React discards the output the component just returned and re-runs it at once wit
 
 Concurrent rendering lets React prepare a new UI in the background, pause it to handle something more urgent, and throw it away if it is no longer needed. React 18 turned it on for every app using `createRoot`, but it only applies to updates you mark as non-urgent.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73108)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-is-concurrent-rendering/)
 
 ### 9. How does an update inside `startTransition` render differently from an urgent update, and what happens if the user types while it is rendering?
 
 An urgent update renders synchronously and commits before the next frame; a transition renders in the background, can be interrupted, and keeps the current UI until it is ready. If the user types mid-transition, React drops that render, commits the keystroke, and restarts the transition.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73109)
+[Full answer →](https://irbisa.com/topic/react-rendering/how-does-an-update-inside-starttransition-render-differently-from-an-urgent/)
 
 ### 10. What does `useDeferredValue` do, and when would you use it instead of debouncing?
 
 `useDeferredValue(value)` returns the previous value during an urgent render and then re-renders in the background with the new one, so a slow part of the UI lags behind fast input without blocking it. Use it for expensive rendering; use debouncing when the cost is a network request.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73110)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-does-usedeferredvalue-do/)
 
 ### 11. What happens inside React when a component suspends, and what did React 19 change about it?
 
 A component suspends when it reads something still loading: React stops rendering that subtree, shows the closest `Suspense` boundary's fallback, and retries the render when the awaited promise resolves. React 19 commits that fallback right away and pre-renders the suspended siblings afterwards.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73111)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-happens-inside-react-when-a-component-suspends/)
 
 ### 12. What is hydration, and what does selective hydration add in React 18 and later?
 
 Hydration is when React on the client takes server-rendered HTML, builds its component tree over the existing DOM and attaches event handlers instead of recreating the DOM. Selective hydration hydrates each `Suspense` boundary on its own, starting with the one the user interacts with.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73112)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-is-hydration-and-what-does-selective-hydration-add-in-react-18-and-later/)
 
 ### 13. What is React Fiber, and what problem did it solve?
 
 Fiber is React's reconciler since version 16: each element instance becomes a fiber node, a unit of work React can pause, resume or discard. The old stack reconciler recursed through the whole tree in one synchronous call, so a big update blocked input until it finished.
 
-[Full answer →](https://irbisa.com/topic/react-rendering/#q-73113)
+[Full answer →](https://irbisa.com/topic/react-rendering/what-is-react-fiber/)
 
 ### 14. How does React reconcile a reordered keyed list, and which reorder is the most expensive for it?
 

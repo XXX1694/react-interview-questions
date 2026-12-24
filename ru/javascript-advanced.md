@@ -8,13 +8,13 @@
 
 `Map` принимает ключи любого типа, хранит порядок вставки, знает свой `size` и итерируется; обычный объект превращает каждый ключ в строку или символ и подходит для записей с известными полями. `Set` хранит уникальные значения с быстрым `has`; массив допускает дубликаты, а `includes` перебирает все элементы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75001)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/what-is-the-difference-between-map-and-a-plain-object-and-between-set/)
 
 ### 2. Что такое `WeakMap`, `WeakSet` и `WeakRef` и когда их использовать вместо `Map` и `Set`?
 
 `WeakMap` и `WeakSet` держат ключи слабо: запись не удерживает объект-ключ в памяти и исчезает, когда этот объект собран сборщиком мусора. `WeakRef` слабо держит один объект и возвращает его из `deref()`, пока тот не собран. Они нужны, чтобы привязать данные к объектам, временем жизни которых вы не управляете.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75002)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/what-are-weakmap-weakset-and-weakref/)
 
 ### 3. Чему равно каждое из этих выражений и какие правила приведения типов это объясняют?
 
@@ -37,13 +37,13 @@ console.log('b' + 'a' + +'a' + 'a');
 
 `number` в JavaScript хранится как 64-битное число с плавающей точкой (IEEE 754), а у `0.1` и `0.2` нет точной двоичной формы, поэтому их сумма равна `0.30000000000000004`. Сравнивайте с допуском, храните деньги в целых минимальных единицах, а сверх `Number.MAX_SAFE_INTEGER` берите `BigInt`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75019)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/why-does-0-1-0-2-0-3-return-false-in-javascript/)
 
 ### 5. Что делают `call`, `apply` и `bind` и как написать полифил для `Function.prototype.bind`?
 
 Все три задают `this` для обычной функции. `call(thisArg, a, b)` сразу вызывает её с аргументами через запятую, `apply(thisArg, [a, b])` вызывает с массивом аргументов, а `bind(thisArg, a)` возвращает новую функцию, у которой `this` и первые аргументы зафиксированы для всех будущих вызовов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75004)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/what-do-call-apply-and-bind-do/)
 
 ### 6. Что выведет этот код и почему `this` меняется от вызова к вызову?
 
@@ -74,7 +74,7 @@ inc();
 
 `new Fn(args)` создаёт пустой объект с прототипом `Fn.prototype`, вызывает `Fn` с `this`, равным этому объекту, и возвращает объект, если только `Fn` сама не вернула объект: тогда результатом будет он. Возвращённый примитив игнорируется.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75006)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/what-does-the-new-operator-do-step-by-step/)
 
 ### 8. Что делают `Object.freeze`, `Object.seal` и дескрипторы свойств и почему замороженный объект не является глубоко неизменяемым?
 
@@ -86,7 +86,7 @@ inc();
 
 Объект итерируемый, если у него есть метод `[Symbol.iterator]()`, который возвращает итератор: объект с методом `next()`, возвращающим `{ value, done }`. `for...of` обходит значения любого итерируемого объекта; `for...in` обходит перечисляемые строковые ключи объекта, включая унаследованные.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75008)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/what-makes-an-object-iterable-how-does-symbol-iterator-work/)
 
 ### 10. Что такое функции-генераторы и где они до сих пор полезны во фронтенде?
 
@@ -122,37 +122,37 @@ Promise.resolve(1)
 
 Каррирование превращает функцию от нескольких аргументов в цепочку вызовов, которая собирает аргументы, пока их не станет достаточно. `curry` сравнивает число собранных аргументов с `fn.length`: если их хватает, вызывает `fn`, иначе возвращает функцию, которая ждёт остальные.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75011)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/what-is-currying-and-how-would-you-implement-a-curry-function-that-supports/)
 
 ### 13. Как написать функцию `memoize` и как не дать её кэшу расти бесконечно?
 
 Оберните функцию, постройте ключ из аргументов, верните результат из кэша, если ключ уже есть, а иначе вычислите и сохраните его. Простой кэш растёт без ограничений, поэтому его ограничивают: `Map` хранит порядок вставки, и на нём легко сделать небольшой LRU-кэш, а для ключей-объектов подходит `WeakMap`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75012)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/how-would-you-write-a-memoize-function/)
 
 ### 14. Как реализовать `EventEmitter` с методами `on`, `off`, `emit` и `once`?
 
 Храните в `Map` список слушателей для каждого имени события: `on` добавляет, `off` удаляет, `emit` вызывает каждого слушателя с аргументами, а `once` регистрирует обёртку, которая удаляет себя перед вызовом настоящего слушателя. Пусть `on` возвращает функцию отписки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75013)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/how-would-you-implement-an-eventemitter-with-on-off-emit-and-once/)
 
 ### 15. Как реализовать `Promise.all` с нуля, сохранив порядок результатов и отклоняясь на первой ошибке?
 
 Верните новый промис, оберните каждый входной элемент в `Promise.resolve`, сохраняйте каждое значение по его индексу и считайте выполненные: резолвьте, когда счётчик дойдёт до общего числа, и отклоняйте, как только отклонится любой элемент. Пустой вход сразу резолвится в `[]`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75014)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/how-would-you-implement-promise-all-from-scratch-keeping-the-result-order/)
 
 ### 16. Как написать `retry(fn, attempts)`, которая повторяет упавший асинхронный вызов с экспоненциальной задержкой?
 
 Вызывайте `fn` в цикле внутри `try/catch`; при ошибке, которую стоит повторить, ждите `baseDelay * 2 ** attempt` миллисекунд со случайным разбросом (jitter) и пробуйте снова, а после последней попытки пробросьте ошибку дальше. Повторяйте только временные сбои: ошибки сети, 429 и 5xx.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75015)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/how-would-you-write-retry-fn-attempts-that-retries-a-failing-async-call/)
 
 ### 17. Как выполнить список асинхронных задач так, чтобы одновременно выполнялось не больше N (пул промисов), и сохранить порядок результатов?
 
 Запустите N воркеров с общим курсором по списку задач: каждый воркер берёт следующий индекс, ждёт эту задачу, кладёт результат по тому же индексу и берёт следующую, пока список не кончится. `Promise.all` по воркерам резолвится, когда выполнены все задачи.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75016)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/how-would-you-run-a-list-of-async-tasks-with-at-most-n-in-flight-at-once/)
 
 ### 18. Что такое `Proxy`, как его используют Immer, MobX и Vue и чего он стоит?
 
@@ -164,4 +164,4 @@ Promise.resolve(1)
 
 Движок освобождает объекты, до которых больше нельзя добраться от корней (глобальные объекты, стек вызовов, живые хэндлы), а не объекты, которые просто не используются. V8 делит кучу на молодое поколение, которое собирается часто и дёшево, и старое, которое собирается реже сборщиком mark-compact.
 
-[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/#q-75018)
+[Полный ответ →](https://irbisa.com/ru/topic/javascript-advanced/how-does-garbage-collection-work-in-a-javascript-engine-like-v8/)

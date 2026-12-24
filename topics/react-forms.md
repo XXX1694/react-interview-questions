@@ -8,13 +8,13 @@ Controlled and uncontrolled inputs, React Hook Form, schema validation with Zod,
 
 A controlled input gets its `value` from React state and reports every change through `onChange`, so state is the single source of truth. An uncontrolled input keeps its own value in the DOM; you give it a `defaultValue` and read it when you need it, through a ref or `FormData`.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72601)
+[Full answer →](https://irbisa.com/topic/react-forms/what-is-the-difference-between-a-controlled-and-an-uncontrolled-input-in-react/)
 
 ### 2. How do you read all form values on submit without keeping each field in state?
 
 Give every field a `name`, handle `onSubmit`, call `e.preventDefault()` and build `new FormData(e.currentTarget)`. The browser already holds the values; `FormData` collects them, including checkboxes, selects and files.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72602)
+[Full answer →](https://irbisa.com/topic/react-forms/how-do-you-read-all-form-values-on-submit-without-keeping-each-field-in-state/)
 
 ### 3. How do you make a checkbox, a radio group and a `<select>` controlled in React?
 
@@ -46,31 +46,31 @@ The state starts as `undefined`, so on the first render the input has no `value`
 
 For security only the user can pick a file: a script cannot set a file input's `value` (except to clear it), so React has nothing to control. Read the choice from `e.target.files` in `onChange`, preview it with `URL.createObjectURL`, and upload it inside `FormData`.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72621)
+[Full answer →](https://irbisa.com/topic/react-forms/why-is-input-type-file-always-uncontrolled-in-react/)
 
 ### 6. How do you validate a form in React, and when should validation run: on change, on blur or on submit?
 
 Validate on the client for fast feedback and always again on the server, because client checks can be bypassed. A good default is to validate on submit first, then re-validate a field on change once it has shown an error, so users are not shouted at while still typing.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72605)
+[Full answer →](https://irbisa.com/topic/react-forms/how-do-you-validate-a-form-in-react/)
 
 ### 7. Why use React Hook Form instead of `useState` for every field, and how does it keep re-renders low?
 
 React Hook Form registers inputs as uncontrolled and reads their values from the DOM through refs, so typing does not re-render the form component. It adds what hand-written forms keep reinventing: validation, error state, dirty and touched tracking, submit state and field arrays.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72606)
+[Full answer →](https://irbisa.com/topic/react-forms/why-use-react-hook-form-instead-of-usestate-for-every-field/)
 
 ### 8. How do you validate a form with a Zod schema in React Hook Form, and what do you gain from it?
 
 Describe the form as a Zod schema, pass `zodResolver(schema)` to `useForm`, and derive the TypeScript type with `z.infer`. The rules, the error messages and the type then live in one place, and the same schema can validate the request on the server.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72607)
+[Full answer →](https://irbisa.com/topic/react-forms/how-do-you-validate-a-form-with-a-zod-schema-in-react-hook-form/)
 
 ### 9. What is `Controller` in React Hook Form and when do you need it instead of `register`?
 
 `Controller` wraps a controlled component that does not expose a native input, such as a date picker, react-select or an MUI component, and connects its `value` and `onChange` to the form. `register` only works where it can attach a ref and DOM events to a real input.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72608)
+[Full answer →](https://irbisa.com/topic/react-forms/what-is-controller-in-react-hook-form-and-when-do-you-need-it-instead/)
 
 ### 10. How do you build a form with a dynamic list of fields (add and remove rows) in React Hook Form?
 
@@ -105,7 +105,7 @@ function EditProfile({ userId }: { userId: string }) {
 
 Keep one form state for all steps above the step components, so values survive when a step unmounts, and validate only the current step's fields before moving on. Validate the whole schema on the final submit, and again on the server.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72620)
+[Full answer →](https://irbisa.com/topic/react-forms/how-do-you-build-a-multi-step-form-a-wizard/)
 
 ### 13. How do you make form errors accessible to screen reader and keyboard users?
 
@@ -123,13 +123,13 @@ Tell the browser what each field holds: `type` and `inputMode` pick the on-scree
 
 An Action is an async function that React runs inside a transition, tracking its pending state, errors and optimistic updates for you. Passed to `<form action={fn}>`, it is called with the form's `FormData` on submit, with no `onSubmit` or `preventDefault` needed.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72611)
+[Full answer →](https://irbisa.com/topic/react-forms/what-are-actions-in-react-19/)
 
 ### 16. What does `useActionState` return, and how do you use it to show validation errors from a form action?
 
 `useActionState(action, initialState)` returns `[state, formAction, isPending]`. Your action receives the previous state and the `FormData` and returns the next state, so validation errors or a success message become ordinary state that the form renders.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72612)
+[Full answer →](https://irbisa.com/topic/react-forms/what-does-useactionstate-return/)
 
 ### 17. Find the bug: the submit button never switches to "Saving..." while the form action is running.
 
@@ -177,19 +177,19 @@ The title field goes back to "Draft" and the tag field keeps "react". After a su
 
 `useOptimistic(state, updateFn)` returns a value that equals `state` until you call the setter inside an action; then it shows your guessed value immediately, for as long as that action is running. When the action ends, it falls back to the real `state`, so on failure the guess simply disappears.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72615)
+[Full answer →](https://irbisa.com/topic/react-forms/how-does-useoptimistic-work/)
 
 ### 20. How do you prevent double submits and out-of-order responses in a form that talks to an API?
 
 Block a second submit while the first is pending, and make the server safe against the duplicates that still get through: disable the button by `isPending` or `isSubmitting`, and send an idempotency key so a retried request does not create a second order.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72616)
+[Full answer →](https://irbisa.com/topic/react-forms/how-do-you-prevent-double-submits-and-out-of-order-responses-in-a-form-that/)
 
 ### 21. A large form lags on every keystroke. How do you find the cause and fix it?
 
 Usually the whole form re-renders on each keystroke because every field's value lives in one state object at the top. Profile it with the React DevTools Profiler, then narrow what each keystroke re-renders: keep fields uncontrolled, or push state and subscriptions down to the field that changes.
 
-[Full answer →](https://irbisa.com/topic/react-forms/#q-72617)
+[Full answer →](https://irbisa.com/topic/react-forms/a-large-form-lags-on-every-keystroke/)
 
 ### 22. When are React 19 form Actions enough, and when would you still pick React Hook Form?
 
